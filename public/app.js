@@ -155,6 +155,14 @@ function applyThemeAndSeed() {
   appRoot.style.setProperty('--seed-h', String(hue));
   appRoot.setAttribute('data-theme', state.theme);
 
+  const themeMeta = $('themeColorMeta');
+  if (themeMeta) {
+    themeMeta.setAttribute(
+      'content',
+      state.theme === 'dark' ? `hsl(${hue}, 14%, 9%)` : `hsl(${hue}, 32%, 98%)`
+    );
+  }
+
   dom.seedDots.forEach((dot) => {
     dot.classList.toggle('active', dot.dataset.seed === String(state.seedMode));
   });
@@ -1143,6 +1151,85 @@ function selectDifficulty(diffId, overrideColors = null) {
   syncAdvancedControls();
 }
 
+// ============================================================================
+// PWA: Service Worker Registration, Native Install Prompt & iOS Guide
+// ============================================================================
+
+function setupPWA() {
+  const installBtn = $('installBtn');
+  const iosModal = $('iosInstallModal');
+  const iosCloseBtn = $('iosInstallCloseBtn');
+  const iosOkBtn = $('iosInstallOkBtn');
+
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  const ua = window.navigator.userAgent || '';
+  const isIos =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  let deferredPrompt = null;
+
+  const closeIosModal = () => iosModal?.classList.remove('open');
+  iosCloseBtn?.addEventListener('click', closeIosModal);
+  iosOkBtn?.addEventListener('click', closeIosModal);
+  iosModal?.addEventListener('click', (e) => {
+    if (e.target === iosModal) closeIosModal();
+  });
+
+  if (isIos && !isStandalone && installBtn) {
+    installBtn.hidden = false;
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    if (installBtn && !isStandalone) {
+      installBtn.hidden = false;
+    }
+  });
+
+  installBtn?.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (choice?.outcome === 'accepted') {
+        installBtn.hidden = true;
+      }
+      return;
+    }
+    if (isIos && !isStandalone) {
+      iosModal?.classList.add('open');
+    }
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+    showToast('Mystèria est installée sur votre appareil !');
+  });
+
+  window.addEventListener('offline', () => {
+    showToast('Mode hors-ligne actif — Mystèria reste 100 % fonctionnelle.');
+  });
+  window.addEventListener('online', () => {
+    showToast('Connexion rétablie.');
+  });
+
+  if ('serviceWorker' in navigator) {
+    const registerSW = () => {
+      navigator.serviceWorker
+        .register('./sw.js', { scope: './' })
+        .catch((err) => console.warn('SW registration skipped:', err));
+    };
+    if (document.readyState === 'complete') registerSW();
+    else window.addEventListener('load', registerSW);
+  }
+}
+
 async function init() {
   renderDifficultyCards();
   renderStyleButtons();
@@ -1151,14 +1238,30 @@ async function init() {
   syncAdvancedControls();
   applyThemeAndSeed();
   bindEvents();
+  setupPWA();
+
+  const params = new URLSearchParams(window.location.search);
+  const paramDiff = params.get('difficulty');
+  const paramAction = params.get('action');
 
   // Load initial flagship artwork ("Toucan Tropical") and generate immediately!
   const firstSample = SAMPLE_ARTWORKS[0];
   const img = await loadSampleImage(firstSample);
   const dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(firstSample.svg);
   setSourceImage(img, firstSample.title, dataUri, false, firstSample.id);
-  selectDifficulty(firstSample.suggestedDifficulty, firstSample.suggestedColors);
+
+  if (paramDiff && DIFFICULTY_PROFILES[paramDiff]) {
+    selectDifficulty(paramDiff);
+  } else {
+    selectDifficulty(firstSample.suggestedDifficulty, firstSample.suggestedColors);
+  }
+
   await runGeneration();
+
+  if (paramAction === 'camera') {
+    dom.cameraModal.classList.add('open');
+    startCamera();
+  }
 }
 
 init();

@@ -2,7 +2,11 @@
 
 **Mystèria** est une application web au design **Material Expressive 3** qui transforme vos photos (prises à la caméra ou importées), images et dessins en véritables **coloriages mystères** prêts à imprimer ou à colorier directement à l'écran.
 
-> **Accès en ligne (GitHub Pages)** : [https://jordan64-labs.github.io/mysteria-coloriages-mysteres/](https://jordan64-labs.github.io/mysteria-coloriages-mysteres/)
+> **Application Web Installable (PWA · GitHub Pages)** : [https://jordan64-labs.github.io/mysteria-coloriages-mysteres/](https://jordan64-labs.github.io/mysteria-coloriages-mysteres/)
+>
+> **Installation sur téléphone & ordinateur (hors-ligne inclus)** :
+> - **Android / Chrome / Edge** : ouvrez le lien puis cliquez sur le bouton **Installer** dans l'en-tête (ou le menu du navigateur → *Installer l'application*).
+> - **iPhone / iPad (Safari)** : ouvrez le lien, touchez **Partager** puis **Sur l'écran d'accueil**.
 
 ## Fonctionnalités
 

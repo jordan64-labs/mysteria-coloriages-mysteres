@@ -2,9 +2,18 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mystèria — Atelier de Coloriages Mystères</title>
   <meta name="description" content="Transformez vos photos, images et dessins en véritables coloriages mystères personnalisés selon le nombre de couleurs et la difficulté (tout-petit, enfant, junior, adulte, expert)." />
+  <meta id="themeColorMeta" name="theme-color" content="#B04623" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Mystèria" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -28,6 +37,10 @@
       </div>
 
       <div class="top-actions">
+        <button type="button" id="installBtn" class="m3-btn m3-btn-primary-tonal install-pill-btn" hidden>
+          <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm7-18v11.17l3.59-3.58L17 11l-5 5-5-5 1.41-1.41L11 13.17V2h1z"/></svg>
+          <span>Installer</span>
+        </button>
         <div class="seed-pill" role="group" aria-label="Thème couleur dynamique">
           <button type="button" class="seed-dot active" data-seed="auto" title="Couleur dynamique de l'image"></button>
           <button type="button" class="seed-dot" data-seed="18" style="background:#C85A32;" title="Terracotta"></button>
@@ -332,6 +345,27 @@
           <button type="button" id="cameraFallbackBtn" class="m3-btn m3-btn-tonal">Appareil photo natif</button>
           <button type="button" id="cameraSnapBtn" class="m3-btn m3-btn-filled" disabled>Capturer</button>
         </div>
+      </div>
+    </div>
+
+    <!-- iOS Safari Install Guide Dialog -->
+    <div id="iosInstallModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="iosInstallTitle">
+      <div class="m3-dialog">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h3 id="iosInstallTitle" style="margin:0;font-size:1.1rem;font-weight:800;">Installer Mystèria</h3>
+          <button type="button" id="iosInstallCloseBtn" class="icon-btn" aria-label="Fermer">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+        <p style="margin:0;font-size:0.88rem;color:var(--md-on-surface-variant);line-height:1.45;">
+          Ajoutez Mystèria sur votre écran d'accueil pour l'ouvrir en plein écran et l'utiliser même hors connexion :
+        </p>
+        <ol class="pwa-steps-list">
+          <li>Touchez le bouton <strong>Partager</strong> en bas (ou en haut) de Safari.</li>
+          <li>Faites défiler et sélectionnez <strong>« Sur l'écran d'accueil »</strong>.</li>
+          <li>Confirmez en touchant <strong>Ajouter</strong>.</li>
+        </ol>
+        <button type="button" id="iosInstallOkBtn" class="m3-btn m3-btn-filled" style="width:100%;">Compris</button>
       </div>
     </div>
 
