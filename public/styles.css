@@ -1,0 +1,1540 @@
+/* ==========================================================================
+   Mystèria — Material 3 Expressive (M3E) Design System
+   Dynamic Tonal Palettes · Expressive Shapes · Spring Morphing · Wavy Progress
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.m3-app {
+  /* Dynamic Seed Hue (overridden live by theme switcher or extracted photo hue!) */
+  --seed-h: 18;
+  --seed-s: 74%;
+
+  /* Material 3 Expressive Light Tonal Scheme (HSL computed dynamically from --seed-h) */
+  --md-primary: hsl(var(--seed-h), 64%, 42%);
+  --md-on-primary: #ffffff;
+  --md-primary-container: hsl(var(--seed-h), 92%, 90%);
+  --md-on-primary-container: hsl(var(--seed-h), 66%, 18%);
+
+  --md-secondary: hsl(calc(var(--seed-h) + 150), 34%, 38%);
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: hsl(calc(var(--seed-h) + 150), 48%, 88%);
+  --md-on-secondary-container: hsl(calc(var(--seed-h) + 150), 42%, 16%);
+
+  --md-tertiary: hsl(calc(var(--seed-h) + 38), 68%, 40%);
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: hsl(calc(var(--seed-h) + 38), 90%, 88%);
+  --md-on-tertiary-container: hsl(calc(var(--seed-h) + 38), 66%, 17%);
+
+  --md-surface: hsl(var(--seed-h), 32%, 98%);
+  --md-surface-dim: hsl(var(--seed-h), 20%, 91%);
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: hsl(var(--seed-h), 28%, 95.5%);
+  --md-surface-container: hsl(var(--seed-h), 25%, 93%);
+  --md-surface-container-high: hsl(var(--seed-h), 22%, 89.5%);
+  --md-surface-container-highest: hsl(var(--seed-h), 20%, 86%);
+
+  --md-on-surface: hsl(var(--seed-h), 16%, 12%);
+  --md-on-surface-variant: hsl(var(--seed-h), 12%, 34%);
+  --md-outline: hsl(var(--seed-h), 12%, 52%);
+  --md-outline-variant: hsl(var(--seed-h), 18%, 82%);
+
+  --md-error: #ba1a1a;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #410002;
+
+  /* Expressive Motion Curves (Spring spatial & smooth effects) */
+  --spring-spatial: cubic-bezier(0.38, 1.24, 0.24, 1);
+  --spring-fast: cubic-bezier(0.32, 1.18, 0.34, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Expressive Shape Tokens */
+  --shape-xs: 8px;
+  --shape-sm: 14px;
+  --shape-md: 20px;
+  --shape-lg: 28px;
+  --shape-xl: 36px;
+  --shape-pill: 999px;
+
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--md-surface);
+  color: var(--md-on-surface);
+  color-scheme: light;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  margin: 0;
+  transition: background-color 0.35s var(--ease-standard), color 0.35s var(--ease-standard);
+  -webkit-font-smoothing: antialiased;
+}
+
+.m3-app[data-theme="dark"] {
+  color-scheme: dark;
+  --md-primary: hsl(var(--seed-h), 88%, 76%);
+  --md-on-primary: hsl(var(--seed-h), 64%, 18%);
+  --md-primary-container: hsl(var(--seed-h), 52%, 28%);
+  --md-on-primary-container: hsl(var(--seed-h), 92%, 92%);
+
+  --md-secondary: hsl(calc(var(--seed-h) + 150), 50%, 74%);
+  --md-on-secondary: hsl(calc(var(--seed-h) + 150), 42%, 16%);
+  --md-secondary-container: hsl(calc(var(--seed-h) + 150), 34%, 26%);
+  --md-on-secondary-container: hsl(calc(var(--seed-h) + 150), 54%, 90%);
+
+  --md-tertiary: hsl(calc(var(--seed-h) + 38), 84%, 74%);
+  --md-on-tertiary: hsl(calc(var(--seed-h) + 38), 64%, 16%);
+  --md-tertiary-container: hsl(calc(var(--seed-h) + 38), 48%, 27%);
+  --md-on-tertiary-container: hsl(calc(var(--seed-h) + 38), 90%, 92%);
+
+  --md-surface: hsl(var(--seed-h), 14%, 8.5%);
+  --md-surface-dim: hsl(var(--seed-h), 14%, 6.5%);
+  --md-surface-container-lowest: hsl(var(--seed-h), 16%, 6%);
+  --md-surface-container-low: hsl(var(--seed-h), 14%, 11.5%);
+  --md-surface-container: hsl(var(--seed-h), 13%, 14.5%);
+  --md-surface-container-high: hsl(var(--seed-h), 12%, 18.5%);
+  --md-surface-container-highest: hsl(var(--seed-h), 12%, 23%);
+
+  --md-on-surface: hsl(var(--seed-h), 16%, 92%);
+  --md-on-surface-variant: hsl(var(--seed-h), 14%, 74%);
+  --md-outline: hsl(var(--seed-h), 12%, 56%);
+  --md-outline-variant: hsl(var(--seed-h), 12%, 28%);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Top Expressive App Bar
+   ========================================================================== */
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: color-mix(in srgb, var(--md-surface) 88%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* Material 3 Expressive Scalloped Flower Emblem */
+.brand-emblem {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--md-on-primary);
+  transition: transform 0.45s var(--spring-spatial);
+}
+
+.brand-emblem:hover {
+  transform: rotate(18deg) scale(1.06);
+}
+
+.brand-emblem svg.emblem-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--md-primary);
+}
+
+.brand-emblem svg.emblem-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--md-on-surface);
+}
+
+.brand-text p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--md-on-surface-variant);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Expressive Dynamic Seed Swatches Pill */
+.seed-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-container);
+}
+
+.seed-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--shape-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--spring-spatial), border-radius 0.3s var(--spring-spatial);
+}
+
+.seed-dot:hover {
+  transform: scale(1.14);
+}
+
+.seed-dot.active {
+  border-radius: 7px;
+  border-color: var(--md-on-surface);
+  transform: scale(1.1);
+}
+
+.seed-dot[data-seed="auto"] {
+  background: conic-gradient(from 0deg, #e76f51, #f4a261, #2a9d8f, #457b9d, #9b5de5, #e76f51);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--shape-pill);
+  border: none;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s, border-radius 0.3s var(--spring-spatial), transform 0.25s var(--spring-spatial);
+}
+
+.icon-btn:hover {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  transform: scale(1.04);
+}
+
+.icon-btn:active {
+  border-radius: 12px;
+  transform: scale(0.94);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   Main Adaptive Studio Grid
+   ========================================================================== */
+
+.studio-shell {
+  display: grid;
+  grid-template-columns: 392px minmax(0, 1fr);
+  gap: 20px;
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 18px 20px 32px;
+  align-items: start;
+}
+
+.controls-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Material 3 Expressive Tonal Cards */
+.m3-card {
+  background: var(--md-surface-container-low);
+  border-radius: var(--shape-lg);
+  padding: 18px;
+  transition: background-color 0.25s var(--ease-standard);
+}
+
+.m3-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.m3-card-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  color: var(--md-on-surface);
+}
+
+.m3-card-title .step-chip {
+  width: 26px;
+  height: 26px;
+  border-radius: 10px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-size: 0.8rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.m3-subtle-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--shape-pill);
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+/* ==========================================================================
+   Source Dropzone, Camera & Samples
+   ========================================================================== */
+
+.dropzone {
+  position: relative;
+  border: 2px dashed var(--md-outline-variant);
+  border-radius: var(--shape-md);
+  background: var(--md-surface-container-lowest);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: border-color 0.25s, background-color 0.25s, transform 0.3s var(--spring-spatial);
+}
+
+.dropzone:hover,
+.dropzone.drag-over {
+  border-color: var(--md-primary);
+  background: color-mix(in srgb, var(--md-primary-container) 32%, var(--md-surface-container-lowest));
+  transform: translateY(-1px);
+}
+
+.dropzone-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: var(--md-surface-container);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--md-primary);
+}
+
+.dropzone-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dropzone-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.dropzone-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropzone-sub {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--md-on-surface-variant);
+  line-height: 1.35;
+}
+
+.source-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Expressive M3 Buttons with Shape Morphing */
+.m3-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--shape-pill);
+  padding: 11px 16px;
+  font-size: 0.87rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.32s var(--spring-spatial),
+    border-radius 0.32s var(--spring-spatial),
+    background-color 0.2s,
+    box-shadow 0.2s;
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.m3-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.m3-btn:active {
+  border-radius: var(--shape-sm);
+  transform: scale(0.96);
+}
+
+.m3-btn-filled {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.m3-btn-filled:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.m3-btn-tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.m3-btn-tonal:hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+
+.m3-btn-primary-tonal {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.m3-btn-primary-tonal:hover {
+  filter: brightness(0.97);
+  transform: translateY(-1px);
+}
+
+.m3-btn-outlined {
+  background: transparent;
+  color: var(--md-on-surface);
+  border: 1.5px solid var(--md-outline-variant);
+}
+
+.m3-btn-outlined:hover {
+  background: var(--md-surface-container);
+}
+
+.samples-strip-label {
+  margin: 14px 0 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--md-on-surface-variant);
+}
+
+.samples-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.sample-tile {
+  position: relative;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: var(--md-surface-container);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.32s var(--spring-spatial), border-color 0.2s, border-radius 0.3s var(--spring-spatial);
+}
+
+.sample-tile:hover {
+  transform: translateY(-2px);
+}
+
+.sample-tile.active {
+  border-color: var(--md-primary);
+  border-radius: 12px;
+}
+
+.sample-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  object-fit: cover;
+  display: block;
+}
+
+.sample-tile span {
+  padding: 5px 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--md-on-surface);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Connected Button Group (M3 Expressive Shape Morphing)
+   ========================================================================== */
+
+.connected-group {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.connected-btn {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  padding: 9px 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition:
+    background-color 0.22s,
+    color 0.22s,
+    border-radius 0.35s var(--spring-spatial),
+    transform 0.25s var(--spring-spatial);
+}
+
+.connected-btn:first-child {
+  border-top-left-radius: var(--shape-pill);
+  border-bottom-left-radius: var(--shape-pill);
+}
+
+.connected-btn:last-child {
+  border-top-right-radius: var(--shape-pill);
+  border-bottom-right-radius: var(--shape-pill);
+}
+
+.connected-btn:hover {
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+}
+
+.connected-btn.active {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border-radius: var(--shape-pill);
+}
+
+.connected-btn small {
+  font-size: 0.66rem;
+  font-weight: 500;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Difficulty Audience Cards (Expressive Grid)
+   ========================================================================== */
+
+.difficulty-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.diff-card {
+  position: relative;
+  border: 2px solid transparent;
+  background: var(--md-surface-container);
+  color: var(--md-on-surface);
+  border-radius: 22px;
+  padding: 11px 12px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition:
+    background-color 0.22s,
+    border-radius 0.35s var(--spring-spatial),
+    transform 0.3s var(--spring-spatial),
+    border-color 0.2s;
+}
+
+.diff-card:last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+
+.diff-card:hover {
+  background: var(--md-surface-container-high);
+  transform: translateY(-1px);
+}
+
+.diff-card.active {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-color: var(--md-primary);
+  border-radius: 14px;
+}
+
+.diff-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.diff-name {
+  font-size: 0.89rem;
+  font-weight: 800;
+  color: inherit;
+}
+
+.diff-age {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--shape-pill);
+  background: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+}
+
+.diff-card.active .diff-age {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.diff-meta {
+  font-size: 0.74rem;
+  opacity: 0.82;
+  font-weight: 500;
+}
+
+.diff-desc-box {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--md-surface-container);
+  font-size: 0.79rem;
+  color: var(--md-on-surface-variant);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Color Count Expressive Slider + Scalloped Badge
+   ========================================================================== */
+
+.color-count-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.scallop-badge {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--md-on-tertiary-container);
+  transition: transform 0.35s var(--spring-spatial);
+}
+
+.scallop-badge.pop {
+  transform: scale(1.12) rotate(8deg);
+}
+
+.scallop-badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--md-tertiary-container);
+}
+
+.scallop-badge span {
+  position: relative;
+  font-size: 1.42rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+}
+
+/* M3 Expressive Thick Slider */
+.m3-slider-wrap {
+  position: relative;
+  padding: 8px 0;
+}
+
+.m3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  border-radius: var(--shape-pill);
+  background: var(--md-surface-container-highest);
+  outline: none;
+  cursor: pointer;
+}
+
+.m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 30px;
+  border-radius: var(--shape-pill);
+  background: var(--md-primary);
+  box-shadow: 0 0 0 4px var(--md-surface-container-low);
+  cursor: grab;
+  transition: transform 0.25s var(--spring-spatial), width 0.2s;
+}
+
+.m3-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.m3-slider::-webkit-slider-thumb:active {
+  width: 7px;
+  cursor: grabbing;
+}
+
+.m3-slider::-moz-range-thumb {
+  width: 10px;
+  height: 30px;
+  border: none;
+  border-radius: var(--shape-pill);
+  background: var(--md-primary);
+  box-shadow: 0 0 0 4px var(--md-surface-container-low);
+  cursor: grab;
+}
+
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.m3-chip {
+  border: none;
+  border-radius: var(--shape-pill);
+  padding: 6px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+  cursor: pointer;
+  transition: background-color 0.2s, border-radius 0.3s var(--spring-spatial), transform 0.25s var(--spring-spatial);
+}
+
+.m3-chip:hover {
+  background: var(--md-surface-container-highest);
+  color: var(--md-on-surface);
+}
+
+.m3-chip.active {
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   Fine-Tuning / Advanced Collapsible
+   ========================================================================== */
+
+.field-row {
+  margin-top: 12px;
+}
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+  margin-bottom: 6px;
+}
+
+.accordion-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.accordion-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--md-on-surface-variant);
+  transition: transform 0.3s var(--spring-spatial);
+}
+
+.accordion-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  display: none;
+  padding-top: 10px;
+}
+
+.accordion-body.open {
+  display: block;
+}
+
+/* Primary Big Generate Expressive CTA */
+.generate-cta {
+  width: 100%;
+  padding: 16px 22px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border-radius: 26px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--md-primary) 28%, transparent);
+  transition:
+    transform 0.35s var(--spring-spatial),
+    border-radius 0.35s var(--spring-spatial),
+    box-shadow 0.25s;
+}
+
+.generate-cta:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--md-primary) 34%, transparent);
+}
+
+.generate-cta:active {
+  border-radius: 16px;
+  transform: scale(0.97);
+}
+
+.generate-cta:disabled {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
+/* ==========================================================================
+   Right Stage: Floating Toolbar, Paper Canvas, Interactive Palette, Export
+   ========================================================================== */
+
+.stage-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stage-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--md-surface-container-low);
+  padding: 10px 14px;
+  border-radius: var(--shape-pill);
+}
+
+.mode-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--md-surface-container-high);
+  padding: 4px;
+  border-radius: var(--shape-pill);
+}
+
+.mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface-variant);
+  padding: 8px 16px;
+  border-radius: var(--shape-pill);
+  font-size: 0.84rem;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background-color 0.22s, color 0.22s, transform 0.28s var(--spring-spatial);
+}
+
+.mode-tab svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.mode-tab.active {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--md-surface-container-high);
+  border-radius: var(--shape-pill);
+  padding: 3px;
+}
+
+.zoom-pill button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--shape-pill);
+  border: none;
+  background: transparent;
+  color: var(--md-on-surface);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.zoom-pill button:hover {
+  background: var(--md-surface-container-highest);
+}
+
+.zoom-readout {
+  min-width: 44px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--md-on-surface-variant);
+}
+
+/* Main Paper Viewport */
+.canvas-stage {
+  position: relative;
+  background: var(--md-surface-container);
+  border-radius: var(--shape-xl);
+  min-height: 580px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.paper-viewport {
+  width: 100%;
+  max-height: 76vh;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6px;
+}
+
+.paper-sheet {
+  position: relative;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    0 18px 46px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  transform-origin: top center;
+  transition: width 0.25s var(--ease-standard);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.paper-sheet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paper-sheet.coloring-active {
+  cursor: crosshair;
+}
+
+.paper-sheet.coloring-active .zone-path {
+  cursor: pointer;
+  transition: fill 0.18s ease;
+}
+
+.paper-sheet.coloring-active .zone-path:hover {
+  filter: brightness(0.95);
+}
+
+@keyframes hintPulse {
+  0%, 100% { fill-opacity: 0.24; }
+  50% { fill-opacity: 0.62; }
+}
+
+.zone-hint-pulse {
+  fill: #ffba08 !important;
+  animation: hintPulse 1.15s ease-in-out infinite;
+}
+
+/* Compare Curtain Slider Overlay */
+.compare-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.compare-layer-top {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.compare-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--md-primary);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--shape-pill);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+.compare-range-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 6;
+}
+
+.compare-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 660px;
+}
+
+/* M3 Expressive Wavy Loading Overlay */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--md-surface-container) 90%, transparent);
+  backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+}
+
+.loading-overlay.visible {
+  display: flex;
+}
+
+.wavy-progress-box {
+  width: min(320px, 85%);
+}
+
+.wavy-svg {
+  width: 100%;
+  height: 24px;
+  overflow: visible;
+}
+
+@keyframes waveSlide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-32px); }
+}
+
+.wavy-track {
+  fill: none;
+  stroke: var(--md-surface-container-highest);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.wavy-active {
+  fill: none;
+  stroke: var(--md-primary);
+  stroke-width: 6;
+  stroke-linecap: round;
+  animation: waveSlide 0.8s linear infinite;
+}
+
+.loading-pct {
+  font-size: 1.55rem;
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  color: var(--md-primary);
+}
+
+.loading-msg {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--md-on-surface-variant);
+}
+
+/* ==========================================================================
+   Interactive Coloring Dock & Palette Strip
+   ========================================================================== */
+
+.palette-dock {
+  background: var(--md-surface-container-low);
+  border-radius: var(--shape-lg);
+  padding: 16px 18px;
+}
+
+.palette-dock-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.palette-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--shape-pill);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.palette-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.swatch-btn {
+  position: relative;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  border-radius: 14px;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.92rem;
+  line-height: 1;
+  transition:
+    transform 0.3s var(--spring-spatial),
+    border-radius 0.3s var(--spring-spatial),
+    box-shadow 0.2s;
+}
+
+.swatch-btn:hover {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.swatch-btn.active {
+  border-radius: var(--shape-pill);
+  border-color: var(--md-on-surface);
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.swatch-btn.done::after {
+  content: '✓';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #1b8a4b;
+  color: #ffffff;
+  font-size: 0.68rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.swatch-subcount {
+  font-size: 0.58rem;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.active-color-caption {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--md-on-surface-variant);
+}
+
+/* ==========================================================================
+   Export Action Bar
+   ========================================================================== */
+
+.export-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--md-surface-container-low);
+  border-radius: var(--shape-lg);
+  padding: 14px 18px;
+}
+
+.export-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Camera Modal (M3 Expressive Dialog)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(16, 14, 12, 0.66);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.m3-dialog {
+  width: min(520px, 100%);
+  background: var(--md-surface-container-high);
+  border-radius: var(--shape-xl);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.36);
+}
+
+.camera-preview-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #121212;
+  border-radius: var(--shape-md);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.camera-preview-box video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-error {
+  padding: 16px;
+  text-align: center;
+  color: #f5d0c5;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Toast Notification
+   ========================================================================== */
+
+.m3-snackbar {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%) translateY(90px);
+  z-index: 120;
+  background: var(--md-on-surface);
+  color: var(--md-surface);
+  padding: 12px 20px;
+  border-radius: var(--shape-pill);
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.38s var(--spring-spatial), opacity 0.28s;
+}
+
+.m3-snackbar.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile ~360px+)
+   ========================================================================== */
+
+@media (max-width: 980px) {
+  .studio-shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px 12px 28px;
+    gap: 14px;
+  }
+
+  .controls-rail,
+  .m3-card {
+    min-width: 0;
+  }
+
+  .top-bar {
+    padding: 10px 14px;
+  }
+
+  .brand-text p {
+    display: none;
+  }
+
+  .canvas-stage {
+    min-height: 400px;
+    padding: 12px;
+    border-radius: var(--shape-lg);
+  }
+
+  .stage-toolbar {
+    border-radius: var(--shape-lg);
+  }
+
+  .mode-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mode-tab {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .seed-pill {
+    display: none;
+  }
+
+  .m3-card {
+    padding: 14px;
+  }
+
+  .difficulty-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #styleGroup {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  #styleGroup .connected-btn,
+  #styleGroup .connected-btn:first-child,
+  #styleGroup .connected-btn:last-child {
+    border-radius: 16px;
+    padding: 10px 8px;
+  }
+
+  #styleGroup .connected-btn.active {
+    border-radius: 12px;
+  }
+
+  .samples-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .export-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .export-group .m3-btn {
+    width: 100%;
+    padding: 11px 10px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================================================
+   Clean Printable A4 Sheet Mode
+   ========================================================================== */
+
+@media print {
+  body, .m3-app {
+    background: #ffffff !important;
+  }
+  .top-bar,
+  .controls-rail,
+  .stage-toolbar,
+  .palette-dock,
+  .export-bar,
+  .compare-controls,
+  .modal-backdrop,
+  .m3-snackbar {
+    display: none !important;
+  }
+  .studio-shell {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .canvas-stage {
+    background: transparent !important;
+    padding: 0 !important;
+    min-height: auto !important;
+    border-radius: 0 !important;
+  }
+  .paper-viewport {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .paper-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}

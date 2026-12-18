@@ -1,0 +1,7 @@
+.git/
+.gitignore
+.env
+.env.*
+upload/
+*.jpg
+test-engine.mjs

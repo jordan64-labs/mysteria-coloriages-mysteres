@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mystèria — Atelier de Coloriages Mystères</title>
+  <meta name="description" content="Transformez vos photos, images et dessins en véritables coloriages mystères personnalisés selon le nombre de couleurs et la difficulté (tout-petit, enfant, junior, adulte, expert)." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="m3App" class="m3-app" data-theme="light">
+    <!-- Top Material 3 Expressive Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <!-- Expressive 8-petal scalloped badge -->
+          <svg class="emblem-shape" viewBox="0 0 100 100">
+            <path d="M50 3 C57 3 62 11 69 9 C76 7 82 14 86 21 C90 28 87 36 92 42 C97 48 97 56 92 62 C87 68 90 76 86 83 C82 90 75 94 68 92 C61 90 57 97 50 97 C43 97 39 90 32 92 C25 94 18 90 14 83 C10 76 13 68 8 62 C3 56 3 48 8 42 C13 36 10 28 14 21 C18 14 24 7 31 9 C38 11 43 3 50 3 Z" />
+          </svg>
+          <svg class="emblem-icon" viewBox="0 0 24 24">
+            <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Mystèria</h1>
+          <p>Atelier de Coloriages Mystères</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="seed-pill" role="group" aria-label="Thème couleur dynamique">
+          <button type="button" class="seed-dot active" data-seed="auto" title="Couleur dynamique de l'image"></button>
+          <button type="button" class="seed-dot" data-seed="18" style="background:#C85A32;" title="Terracotta"></button>
+          <button type="button" class="seed-dot" data-seed="215" style="background:#2A6EA6;" title="Océan"></button>
+          <button type="button" class="seed-dot" data-seed="148" style="background:#2B7A54;" title="Forêt"></button>
+          <button type="button" class="seed-dot" data-seed="338" style="background:#B83B6A;" title="Pivoine"></button>
+        </div>
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Changer le thème clair ou sombre"></button>
+      </div>
+    </header>
+
+    <!-- Main Adaptive Studio -->
+    <main class="studio-shell">
+      <!-- Left Rail: Source + Difficulty + Color Count + Style + Generate -->
+      <aside class="controls-rail" aria-label="Paramètres du coloriage mystère">
+        <!-- 1. Image Source Card -->
+        <section class="m3-card">
+          <div class="m3-card-header">
+            <h2 class="m3-card-title">
+              <span class="step-chip">1</span>
+              Photo, image ou dessin
+            </h2>
+            <span class="m3-subtle-badge">Privé · Local</span>
+          </div>
+
+          <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Importer ou glisser une image">
+            <div id="dropThumb" class="dropzone-thumb">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+            </div>
+            <div class="dropzone-info">
+              <div id="dropTitle" class="dropzone-title">Déposez une image ici</div>
+              <div id="dropSub" class="dropzone-sub">JPG, PNG, WEBP, SVG ou Ctrl+V</div>
+            </div>
+          </div>
+
+          <input id="fileInput" type="file" accept="image/*" hidden />
+          <input id="mobileCamInput" type="file" accept="image/*" capture="environment" hidden />
+
+          <div class="source-btn-row">
+            <button type="button" id="uploadBtn" class="m3-btn m3-btn-tonal">
+              <svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+              Importer
+            </button>
+            <button type="button" id="cameraBtn" class="m3-btn m3-btn-primary-tonal">
+              <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/><path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+              Prendre photo
+            </button>
+          </div>
+
+          <div class="field-row">
+            <div class="field-label"><span>Optimisation de la source</span></div>
+            <div id="sourceTypeGroup" class="connected-group">
+              <button type="button" class="connected-btn" data-src="photo">Photo réelle</button>
+              <button type="button" class="connected-btn active" data-src="drawing">Dessin / Illustration</button>
+            </div>
+          </div>
+
+          <div class="samples-strip-label">Ou essayer un modèle</div>
+          <div id="samplesGrid" class="samples-grid"></div>
+        </section>
+
+        <!-- 2. Difficulty & Audience Card -->
+        <section class="m3-card">
+          <div class="m3-card-header">
+            <h2 class="m3-card-title">
+              <span class="step-chip">2</span>
+              Difficulté &amp; Public
+            </h2>
+          </div>
+
+          <div id="difficultyList" class="difficulty-list" role="radiogroup" aria-label="Choix de la difficulté"></div>
+          <div id="difficultyDesc" class="diff-desc-box"></div>
+        </section>
+
+        <!-- 3. Number of Colors Card -->
+        <section class="m3-card">
+          <div class="color-count-hero">
+            <div>
+              <h2 class="m3-card-title">
+                <span class="step-chip">3</span>
+                Nombre de couleurs
+              </h2>
+              <p style="margin:6px 0 0;font-size:0.78rem;color:var(--md-on-surface-variant);">
+                Ajustez librement de 3 à 36 teintes avant de générer.
+              </p>
+            </div>
+            <div id="colorScallop" class="scallop-badge" aria-live="polite">
+              <svg viewBox="0 0 100 100">
+                <path d="M50 3 C57 3 62 11 69 9 C76 7 82 14 86 21 C90 28 87 36 92 42 C97 48 97 56 92 62 C87 68 90 76 86 83 C82 90 75 94 68 92 C61 90 57 97 50 97 C43 97 39 90 32 92 C25 94 18 90 14 83 C10 76 13 68 8 62 C3 56 3 48 8 42 C13 36 10 28 14 21 C18 14 24 7 31 9 C38 11 43 3 50 3 Z" />
+              </svg>
+              <span id="colorCountBadge" class="tabular-nums">20</span>
+            </div>
+          </div>
+
+          <div class="m3-slider-wrap">
+            <input id="colorSlider" class="m3-slider" type="range" min="3" max="36" value="20" aria-label="Nombre de couleurs" />
+          </div>
+
+          <div id="colorQuickChips" class="quick-chips">
+            <button type="button" class="m3-chip" data-colors="6">6 coul.</button>
+            <button type="button" class="m3-chip" data-colors="12">12 coul.</button>
+            <button type="button" class="m3-chip" data-colors="18">18 coul.</button>
+            <button type="button" class="m3-chip" data-colors="24">24 coul.</button>
+            <button type="button" class="m3-chip" data-colors="30">30 coul.</button>
+            <button type="button" class="m3-chip" data-colors="36">36 max</button>
+          </div>
+        </section>
+
+        <!-- 4. Style & Fine-Tuning Card -->
+        <section class="m3-card">
+          <div class="m3-card-header" style="margin-bottom:10px;">
+            <h2 class="m3-card-title">
+              <span class="step-chip">4</span>
+              Style de découpage
+            </h2>
+          </div>
+
+          <div id="styleGroup" class="connected-group"></div>
+
+          <div style="margin-top:14px;border-top:1px solid var(--md-outline-variant);padding-top:12px;">
+            <button type="button" id="advancedToggle" class="accordion-toggle" aria-expanded="false">
+              <span>Réglages avancés (camouflage, format, codes)</span>
+              <svg viewBox="0 0 24 24"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+            </button>
+
+            <div id="advancedBody" class="accordion-body">
+              <div id="camoField" class="field-row">
+                <div class="field-label">
+                  <span>Camouflage mystère (courbes)</span>
+                  <strong id="camoLabel">Classique Hachette</strong>
+                </div>
+                <input id="camoSlider" class="m3-slider" type="range" min="0" max="3" step="1" value="2" aria-label="Intensité du camouflage mystère" />
+              </div>
+
+              <div class="field-row">
+                <div class="field-label"><span>Format de la feuille</span></div>
+                <div id="aspectGroup" class="connected-group">
+                  <button type="button" class="connected-btn active" data-aspect="auto">Auto</button>
+                  <button type="button" class="connected-btn" data-aspect="portrait">A4 Port.</button>
+                  <button type="button" class="connected-btn" data-aspect="square">Carré</button>
+                  <button type="button" class="connected-btn" data-aspect="landscape">Paysage</button>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-label"><span>Système de codes</span></div>
+                <div id="symbolGroup" class="connected-group">
+                  <button type="button" class="connected-btn active" data-sym="hachette">Chiffres &amp; Lettres</button>
+                  <button type="button" class="connected-btn" data-sym="numbers">Chiffres seuls</button>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-label"><span>Épaisseur des contours</span></div>
+                <div id="lineWeightGroup" class="connected-group">
+                  <button type="button" class="connected-btn" data-weight="0.75">Fin</button>
+                  <button type="button" class="connected-btn active" data-weight="1">Standard</button>
+                  <button type="button" class="connected-btn" data-weight="1.45">Épais</button>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <label class="field-label" for="pageTitleInput"><span>Titre imprimé en haut de page</span></label>
+                <input
+                  id="pageTitleInput"
+                  type="text"
+                  maxlength="48"
+                  value="Toucan Tropical"
+                  style="width:100%;padding:10px 14px;border-radius:14px;border:1.5px solid var(--md-outline-variant);background:var(--md-surface-container-lowest);color:var(--md-on-surface);font-size:0.86rem;font-weight:600;"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Big Expressive Generate CTA -->
+        <button type="button" id="generateBtn" class="generate-cta">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg>
+          Générer le coloriage mystère
+        </button>
+      </aside>
+
+      <!-- Right Stage: Canvas + Mode Switcher + Interactive Palette + Exports -->
+      <section class="stage-column" aria-label="Aperçu et coloriage interactif">
+        <!-- Floating Pill Toolbar -->
+        <div class="stage-toolbar">
+          <div class="mode-tabs" role="tablist" aria-label="Modes d'affichage">
+            <button type="button" class="mode-tab active" data-mode="mystery" role="tab">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+              Page Mystère
+            </button>
+            <button type="button" class="mode-tab" data-mode="color" role="tab">
+              <svg viewBox="0 0 24 24"><path d="M7 14c-1.66 0-3 1.34-3 3 0 1.31-1.16 2-2 2 .92 1.22 2.49 2 4 2 2.21 0 4-1.79 4-4 0-1.66-1.34-3-3-3zm13.71-9.37-1.34-1.34a.996.996 0 0 0-1.41 0L9 12.25 11.75 15l8.96-8.96a.996.996 0 0 0 0-1.41z"/></svg>
+              Colorier
+            </button>
+            <button type="button" class="mode-tab" data-mode="compare" role="tab">
+              <svg viewBox="0 0 24 24"><path d="M10 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h5v2h2V1h-2v2zm0 15H5l5-6v6zm9-15h-5v2h5v13l-5-6v9h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+              Comparer
+            </button>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="zoom-pill" aria-label="Contrôle du zoom">
+              <button type="button" id="zoomOutBtn" title="Dézoomer">−</button>
+              <span id="zoomReadout" class="zoom-readout tabular-nums">100%</span>
+              <button type="button" id="zoomInBtn" title="Zoomer">+</button>
+              <button type="button" id="zoomFitBtn" title="Ajuster à l'écran" style="font-size:0.72rem;width:auto;padding:0 10px;">1:1</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper Canvas Viewport -->
+        <div class="canvas-stage">
+          <div id="compareControls" class="compare-controls" style="display:none;">
+            <span style="font-size:0.82rem;font-weight:700;color:var(--md-on-surface-variant);">Glissez le rideau sur la page :</span>
+            <div id="compareTargetGroup" class="connected-group" style="max-width:280px;">
+              <button type="button" class="connected-btn active" data-target="solution">Solution coloriée</button>
+              <button type="button" class="connected-btn" data-target="original">Photo originale</button>
+            </div>
+          </div>
+
+          <div class="paper-viewport">
+            <div id="paperSheet" class="paper-sheet"></div>
+          </div>
+
+          <!-- M3 Expressive Wavy Loading Overlay -->
+          <div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite">
+            <div id="loadingPct" class="loading-pct tabular-nums">0%</div>
+            <div class="wavy-progress-box">
+              <svg class="wavy-svg" viewBox="0 0 280 24" preserveAspectRatio="none">
+                <defs>
+                  <clipPath id="waveClip"><rect x="0" y="0" width="280" height="24" rx="12" /></clipPath>
+                </defs>
+                <line class="wavy-track" x1="4" y1="12" x2="276" y2="12" />
+                <g clip-path="url(#waveClip)">
+                  <path class="wavy-active" d="M 0 12 Q 8 2 16 12 T 32 12 T 48 12 T 64 12 T 80 12 T 96 12 T 112 12 T 128 12 T 144 12 T 160 12 T 176 12 T 192 12 T 208 12 T 224 12 T 240 12 T 256 12 T 272 12 T 288 12 T 304 12 T 320 12" />
+                </g>
+              </svg>
+            </div>
+            <div id="loadingMsg" class="loading-msg">Calcul de votre coloriage mystère…</div>
+          </div>
+        </div>
+
+        <!-- Interactive Palette & Coloring Controls Dock -->
+        <div id="paletteDock" class="palette-dock">
+          <div class="palette-dock-header">
+            <div class="palette-stats">
+              <strong style="font-size:0.94rem;">Palette &amp; Légende</strong>
+              <span id="progressPill" class="progress-pill tabular-nums">—</span>
+            </div>
+
+            <div id="coloringToolsRow" class="export-group" hidden>
+              <button type="button" id="hintBtn" class="m3-btn m3-btn-tonal" style="padding:7px 12px;font-size:0.78rem;">Indice (surligner)</button>
+              <button type="button" id="eraserBtn" class="m3-btn m3-btn-outlined" style="padding:7px 12px;font-size:0.78rem;">Gomme</button>
+              <button type="button" id="strictBtn" class="m3-btn m3-btn-outlined" style="padding:7px 12px;font-size:0.78rem;">Mode guidé : Activé</button>
+              <button type="button" id="undoBtn" class="m3-btn m3-btn-outlined" style="padding:7px 12px;font-size:0.78rem;">Annuler</button>
+              <button type="button" id="resetColorsBtn" class="m3-btn m3-btn-outlined" style="padding:7px 12px;font-size:0.78rem;">Effacer</button>
+              <button type="button" id="revealAllBtn" class="m3-btn m3-btn-primary-tonal" style="padding:7px 12px;font-size:0.78rem;">Tout révéler</button>
+            </div>
+          </div>
+
+          <div id="paletteSwatches" class="palette-swatches"></div>
+          <div id="activeColorCaption" class="active-color-caption"></div>
+        </div>
+
+        <!-- Export & Print Bar -->
+        <div class="export-bar">
+          <div>
+            <strong style="font-size:0.92rem;">Exporter &amp; Imprimer</strong>
+            <div style="font-size:0.77rem;color:var(--md-on-surface-variant);">Prêt pour feutres, crayons de couleur et impression A4</div>
+          </div>
+          <div class="export-group">
+            <button type="button" id="printBtn" class="m3-btn m3-btn-filled">
+              <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+              Imprimer / PDF
+            </button>
+            <button type="button" id="downloadPngBtn" class="m3-btn m3-btn-tonal">PNG HD (300 DPI)</button>
+            <button type="button" id="downloadSvgBtn" class="m3-btn m3-btn-outlined">SVG Vectoriel</button>
+            <button type="button" id="downloadSolBtn" class="m3-btn m3-btn-outlined">Solution (PNG)</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Camera Studio Dialog -->
+    <div id="cameraModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+      <div class="m3-dialog">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <h3 id="cameraTitle" style="margin:0;font-size:1.1rem;font-weight:800;">Prendre une photo</h3>
+          <button type="button" id="cameraCloseBtn" class="icon-btn" aria-label="Fermer">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+
+        <div class="camera-preview-box">
+          <video id="cameraVideo" playsinline autoplay muted></video>
+          <div id="cameraError" class="camera-error" style="display:none;"></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+          <button type="button" id="cameraSwitchBtn" class="m3-btn m3-btn-outlined">Inverser caméra</button>
+          <button type="button" id="cameraFallbackBtn" class="m3-btn m3-btn-tonal">Appareil photo natif</button>
+          <button type="button" id="cameraSnapBtn" class="m3-btn m3-btn-filled" disabled>Capturer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- M3 Expressive Snackbar -->
+    <div id="snackbar" class="m3-snackbar" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
